@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter 🌹</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; overflow: hidden; }
+        [x-cloak] { display: none !important; }
+        
+        /* Animasi Bunga Berguguran */
+        .petal {
+            position: absolute;
+            background-color: #fb7185; /* rose-400 */
+            border-radius: 150% 0 150% 0;
+            animation: petal-fall linear infinite;
+            z-index: 5;
+            opacity: 0.6;
+        }
+
+        @keyframes petal-fall {
+            0% { transform: translate(0, -10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            100% { transform: translate(100px, 100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-[#0f0f15] text-rose-50 min-h-screen flex items-center justify-center p-6 relative">
+
+    <div x-data="{ petals: [] }" x-init="setInterval(() => {
+        petals.push({ id: Date.now(), left: Math.random() * 100, size: Math.random() * 10 + 5, dur: Math.random() * 3 + 4 });
+        if(petals.length > 30) petals.shift();
+    }, 500)">
+        <template x-for="p in petals" :key="p.id">
+            <div class="petal" :style="`left: ${p.left}%; width: ${p.size}px; height: ${p.size}px; animation-duration: ${p.dur}s`"></div>
+        </template>
+    </div>
+
+    <div x-data="{ 
+            step: 1,
+            config: {
+                targetName: 'Gee', 
+                waNumber: '6282145658678'
+            }
+        }" x-cloak class="relative z-10 max-w-sm w-full">
+
+        <div x-show="step === 1" class="text-center space-y-6">
+            <div class="relative inline-block">
+                <div class="text-7xl">🌹</div>
+                <div class="absolute -top-2 -right-2 bg-rose-500 text-[10px] px-2 py-1 rounded-full animate-pulse">HEII hari ini libur kerja yaa ??</div>
+            </div>
+            <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-pink-300">
+                Happy Valentine's Day.
+            </h1>
+            <p class="text-rose-200/60 text-sm leading-relaxed">
+                I know u've been busy with work. By the way, how have u been ? I hope ur doing well. I havent really heard from u lately,hehe. Ever since You kind of ignored my chat, the only way I've been keeping up with you is through your WhatsApp Stories - the one I just quietly like.
+            </p>
+            <button @click="step = 2" class="group relative px-8 py-3 bg-rose-600 rounded-full font-bold overflow-hidden transition-all hover:scale-105 active:scale-95">
+                <span class="relative z-10">Open It</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-rose-400 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </button>
+        </div>
+
+        <div x-show="step === 2" x-transition class="bg-white/5 backdrop-blur-lg p-8 rounded-[2rem] border border-rose-500/20 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 text-rose-500/10 text-9xl">❤️</div>
+            
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2 text-rose-300">
+                <span>Dear <span x-text="config.targetName"></span>,</span>
+            </h2>
+            
+            <div class="space-y-4 text-sm leading-relaxed text-rose-100/80">
+                <p>Hey… I know we’ve only known each other for a short time, so this might sound a little random.</p>
+                <p>But honestly, I find you interesting, and I’d really like to get to know you better.</p>
+                <p class="text-rose-300 font-semibold italic text-lg">"No pressure or anything."</p>
+                <p>I just hope we can talk more and see where things go. Is that okay?</p>
+            </div>
+
+            <button @click="step = 3" class="w-full mt-8 border border-rose-500/50 hover:bg-rose-500/10 py-3 rounded-xl font-bold transition-colors">
+                SO?
+            </button>
+        </div>
+
+        <div x-show="step === 3" x-transition class="text-center space-y-8">
+            <div class="text-6xl animate-bounce">💖</div>
+            <h2 class="text-2xl font-black text-white">Give Me A Chance ?</h2>
+            
+            <div class="grid grid-cols-1 gap-4">
+                <a :href="`https://wa.me/${config.waNumber}?text=Happy%20Valentine%20juga!%20Iya%20deh%20nggak%20gue%20cuekin%20lagi.%20Mau%20ngomong%20apa?`" 
+                   class="bg-rose-500 text-white font-bold py-4 rounded-2xl hover:bg-rose-600 transition shadow-[0_10px_30px_rgba(244,63,94,0.4)]">
+                   Reply My Massage 🌹
+                </a>
+                
+                <button @click="alert('Yah, tombolnya rusak! Coba klik yang merah aja di atas :p')" 
+                   class="bg-transparent border border-rose-200/20 text-rose-200/40 py-4 rounded-2xl text-sm italic">
+                   Ignore Me ( LOL THIS BUTTON ISNT WORKING HAHA )
+                </button>
+            </div>
+            
+            <p class="text-[10px] text-rose-500/50 uppercase tracking-[0.2em]">Crafted with love & code</p>
+        </div>
+
+    </div>
+</body>
+</html>
